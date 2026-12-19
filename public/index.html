@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Empowerment Hub – Learn Skills. Build Careers. Stay Safe Online.</title>
+<meta name="description" content="Free, student-led hub of digital skills courses, learning roadmaps and online safety guidance.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="nav"><div class="wrap bar">
+  <a class="brand" href="#top">Digital Empowerment Hub</a>
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="const n=document.getElementById('links');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))">Menu</button>
+  <nav id="links"><a href="#courses">Courses</a><a href="#roadmaps">Roadmaps</a><a href="#safety">Stay safe</a><a href="#survey">Survey</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <h1>Learn skills. Build careers. Stay safe online.</h1>
+  <p>Free digital-skills courses, step-by-step roadmaps and online safety guidance, picked for students.</p>
+  <div class="cta"><a class="btn" href="#courses">Explore courses</a><a class="btn ghost" href="#safety">Online safety tips</a></div>
+</div></section>
+
+<section id="courses" class="wrap sec">
+  <h2>Explore courses</h2>
+  <div class="filters">
+    <input id="q" type="search" placeholder="Search by title or topic" aria-label="Search courses">
+    <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+    <select id="lvl" aria-label="Level"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
+  </div>
+  <p id="count" class="muted" aria-live="polite"></p>
+  <div id="grid" class="grid"></div>
+  <p class="muted note">Links open the original provider's website or YouTube. We don't host the courses and don't offer certificates.</p>
+</section>
+
+<section id="roadmaps" class="alt"><div class="wrap sec">
+  <h2>Learning roadmaps</h2>
+  <div id="road" class="roads"></div>
+</div></section>
+
+<section id="safety" class="wrap sec">
+  <h2>Stay safe online</h2>
+  <ul class="tips">
+    <li><b>Use unique, strong passwords</b> and a password manager if you can.</li>
+    <li><b>Never share an OTP,</b> verification code or recovery code, even with someone who says they're from support.</li>
+    <li><b>Check links and senders</b> before opening unexpected messages.</li>
+    <li><b>Be careful with urgent messages,</b> prizes, threats or requests for personal details. That's how phishing works.</li>
+    <li><b>Turn on two-step verification</b> and keep devices, browsers and apps updated.</li>
+    <li><b>Review privacy settings</b> and don't post sensitive personal information.</li>
+  </ul>
+</section>
+
+<section id="survey" class="alt"><div class="wrap sec narrow">
+  <h2>Student survey</h2>
+  <p>Tell us what you want to learn. It takes a minute. Please don't enter passwords, OTPs or personal details.</p>
+  <form id="sform" class="form">
+    <label>Your education level *<select name="education_level" required><option value="">Choose</option><option>School</option><option>College / Intermediate</option><option>University</option><option>Other</option></select></label>
+    <label>Do you have a laptop or computer? *<select name="has_computer" required><option value="">Choose</option><option>Yes</option><option>No</option><option>Shared</option></select></label>
+    <label>Which skill do you most want to learn? *<input name="wants_to_learn" maxlength="100" required></label>
+    <label>Have you taken an online course?<select name="took_online_course"><option value="">Choose</option><option>Yes</option><option>No</option></select></label>
+    <label>Do you know how to spot a suspicious link?<select name="knows_suspicious_link"><option value="">Choose</option><option>Yes</option><option>Somewhat</option><option>No</option></select></label>
+    <label>Do you know why sharing an OTP is unsafe?<select name="knows_otp_risk"><option value="">Choose</option><option>Yes</option><option>Somewhat</option><option>No</option></select></label>
+    <label>Your biggest challenge in learning digital skills<textarea name="biggest_challenge" maxlength="500" rows="3"></textarea></label>
+    <label>Would you recommend this hub to other students?<select name="would_recommend"><option value="">Choose</option><option>Yes</option><option>Maybe</option><option>No</option></select></label>
+    <button class="btn" type="submit">Send survey</button><p class="status" role="status"></p>
+  </form>
+</div></section>
+
+<section id="about" class="wrap sec narrow">
+  <h2>About Digital Empowerment Hub</h2>
+  <p>Digital Empowerment Hub is a student-led educational initiative that makes digital learning resources easier for students to find. It gathers free resources from educators and recognized learning providers across programming, data, design, business and cybersecurity.</p>
+  <p><b>Mission:</b> help students build useful digital skills, improve digital literacy and understand the opportunities and risks of the online world.</p>
+  <p><b>Vision:</b> a digitally aware, skilled student community where everyone can explore learning and prepare for the future.</p>
+</section>
+
+<section id="contact" class="alt"><div class="wrap sec narrow">
+  <h2>Contact us</h2>
+  <form id="cform" class="form">
+    <label>Name<input name="name" maxlength="100" required></label>
+    <label>Email<input name="email" type="email" maxlength="150" required></label>
+    <label>Message<textarea name="message" rows="4" maxlength="2000" required></textarea></label>
+    <button class="btn" type="submit">Send message</button><p class="status" role="status"></p>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap"><b>Digital Empowerment Hub</b> · Learn Skills. Build Careers. Stay Safe Online.
+  <nav><a href="#courses">Courses</a><a href="#roadmaps">Roadmaps</a><a href="#safety">Stay safe</a><a href="#survey">Survey</a><a href="#contact">Contact</a></nav>
+  <p>© 2026 Digital Empowerment Hub</p></div></footer>
+<dialog id="player" aria-labelledby="pt"><div class="ph"><h3 id="pt"></h3><button id="pc" aria-label="Close">&#10005;</button></div>
+<div class="vid"><iframe id="pf" title="Lesson video" allowfullscreen allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="pbar"><div id="pfill"></div></div><p id="ptext" class="muted"></p>
+<button class="btn" id="pdone" type="button"></button><ol id="plist" class="plist"></ol></dialog>
+<script src="/js/main.js"></script>
+</body>
+</html>
