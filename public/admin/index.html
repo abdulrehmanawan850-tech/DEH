@@ -1,47 +1,79 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>Admin – Digital Empowerment Hub</title>
-<link rel="stylesheet" href="/css/style.css">
-<style>
-body{background:var(--bg)}.top{background:var(--navy);color:#fff;padding:14px 0}.top .wrap{display:flex;justify-content:space-between;align-items:center}
-.tabs{display:flex;gap:8px;margin:20px 0}.tabs button{padding:8px 16px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;cursor:pointer;font:inherit}.tabs button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
-table{width:100%;border-collapse:collapse;background:#fff;font-size:.9rem}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:20px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sm{padding:5px 10px;font-size:.85rem;border-radius:8px}.danger{background:#dc2626;color:#fff}
-.scroll{overflow-x:auto}.unread td:first-child{font-weight:700}@media(max-width:700px){.two{grid-template-columns:1fr}}
-</style></head><body>
-<div id="login" class="wrap narrow sec"><h2>Admin sign in</h2>
-  <form id="lf" class="form"><label>Username<input name="username" autocomplete="username" required></label>
-  <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
-  <button class="btn" type="submit">Sign in</button><p id="lerr" class="status err" role="alert"></p></form></div>
+<meta name="robots" content="noindex, nofollow"><meta name="color-scheme" content="light dark">
+<title>Admin | Digital Empowerment Hub</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/js/theme.js"></script>
+<link rel="stylesheet" href="/css/style.css"><link rel="stylesheet" href="/css/admin.css">
+</head><body class="admin">
+<a class="skip-link" href="#panels">Skip to content</a>
+
+<main id="login" class="login-wrap"><div class="login-card">
+  <img src="/assets/logo.svg" alt="" width="56" height="56">
+  <h1>Admin sign in</h1><p class="muted">Digital Empowerment Hub</p>
+  <form id="lf" class="form flat" novalidate>
+    <label>Username<input name="username" autocomplete="username" required></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="btn" type="submit">Sign in</button>
+    <p id="lerr" class="status err" role="alert"></p>
+  </form>
+  <p class="muted"><a href="/">← Back to the site</a></p>
+</div></main>
 
 <div id="app" hidden>
-<div class="top"><div class="wrap"><b>Admin panel</b><span><a href="/" style="color:#cbd5e1;margin-right:16px">View site</a><button class="btn sm" id="out">Sign out</button></span></div></div>
-<div class="wrap"><div class="tabs"><button data-t="courses" class="on">Courses</button><button data-t="messages">Messages</button><button data-t="survey">Survey</button></div>
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="/admin"><img src="/assets/logo.svg" alt="" width="36" height="36"><span class="brand-text"><b>Admin panel</b><small>HUB</small></span></a>
+  <div class="tools"><a class="btn ghost sm" href="/" target="_blank" rel="noopener">View site</a>
+    <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch to dark theme"><svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
+    <button class="btn sm" id="out" type="button">Sign out</button></div>
+</div></header>
 
-<div id="t-courses">
-  <div class="box"><h3 id="ftitle">Add course</h3>
-  <form id="cf" class="form"><input type="hidden" name="id">
-    <div class="two"><label>Title *<input name="title" required></label><label>Slug * (image file name, e.g. python)<input name="slug" required></label></div>
-    <div class="two"><label>Category *<input name="category" required></label><label>Provider / educator<input name="provider"></label></div>
-    <div class="two"><label>Level<select name="level"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label><label>Language<input name="language" value="English"></label></div>
-    <label>Link to the real course (https://…)<input name="url" type="url"></label>
-    <label>Image path<input name="image" placeholder="/assets/courses/python.jpg"></label>
-    <label>Description<textarea name="description" rows="2" maxlength="600"></textarea></label>
-    <div class="two"><label>Sort order<input name="sort_order" type="number" value="0"></label>
-    <label><span><input type="checkbox" name="verified" style="width:auto"> Link verified (shows “Open learning resource”)</span><span><input type="checkbox" name="published" checked style="width:auto"> Published</span></label></div>
-    <div><button class="btn" type="submit">Save course</button> <button class="btn ghost sm" type="button" id="cancel" style="color:var(--ink);border-color:#94a3b8">Clear form</button></div>
-    <p id="cmsg" class="status" role="status"></p></form></div>
-  <div class="scroll"><table><thead><tr><th>#</th><th>Title</th><th>Category</th><th>Status</th><th>Lessons</th><th></th></tr></thead><tbody id="cbody"></tbody></table></div>
-  <div class="box" id="lbox" hidden style="margin-top:20px"><h3 id="ltitle"></h3><div class="scroll"><table><tbody id="lbody"></tbody></table></div>
-    <form id="lf2" class="form" style="margin-top:14px"><input name="title" placeholder="Lesson title" maxlength="200" required><input name="video_url" placeholder="YouTube video link (https://youtu.be/… or watch?v=…)" required><input name="position" type="number" placeholder="Order (1, 2, 3…)">
-    <div><button class="btn" type="submit">Add lesson</button></div><p id="lmsg" class="status" role="status"></p></form>
-    <p class="muted">Add single videos only. The video owner must allow embedding.</p></div>
-</div>
+<div class="wrap" id="panels">
+  <div class="tabs" role="tablist" aria-label="Admin sections">
+    <button type="button" role="tab" id="tab-courses" data-t="courses" aria-selected="true" aria-controls="t-courses">Courses <span class="count-pill" id="ccount">0</span></button>
+    <button type="button" role="tab" id="tab-messages" data-t="messages" aria-selected="false" aria-controls="t-messages" tabindex="-1">Messages <span class="count-pill alert" id="mbadge" hidden>0</span></button>
+    <button type="button" role="tab" id="tab-survey" data-t="survey" aria-selected="false" aria-controls="t-survey" tabindex="-1">Survey <span class="count-pill" id="scount">0</span></button>
+  </div>
 
-<div id="t-messages" hidden><div class="scroll"><table><thead><tr><th>Date</th><th>From</th><th>Message</th><th></th></tr></thead><tbody id="mbody"></tbody></table></div></div>
+  <section id="t-courses" role="tabpanel" aria-labelledby="tab-courses">
+    <div class="box"><h2 id="ftitle">Add course</h2>
+    <form id="cf" class="form flat" novalidate><input type="hidden" name="id">
+      <div class="two"><label>Title *<input name="title" required maxlength="300"></label><label>Slug * (e.g. python)<input name="slug" required maxlength="300"></label></div>
+      <div class="two"><label>Category *<input name="category" required maxlength="300"></label><label>Provider / educator<input name="provider" maxlength="300"></label></div>
+      <div class="two"><label>Level<select name="level"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label><label>Language<input name="language" value="English" maxlength="300"></label></div>
+      <label>Link to the real course (https://…)<input name="url" type="url" maxlength="300"></label>
+      <label>Image path<input name="image" placeholder="/assets/courses/python.jpg" maxlength="300"></label>
+      <label>Description<textarea name="description" rows="2" maxlength="600"></textarea></label>
+      <div class="two"><label>Sort order<input name="sort_order" type="number" value="0"></label>
+        <fieldset class="checks"><legend>Options</legend>
+          <label class="check"><input type="checkbox" name="verified"> Link verified <small class="muted">(only tick after you opened the link and checked it; shows “Verified link”)</small></label>
+          <label class="check"><input type="checkbox" name="published" checked> Published</label></fieldset></div>
+      <div class="actions"><button class="btn" type="submit">Save course</button><button class="btn ghost" type="button" id="cancel">Clear form</button></div>
+      <p id="cmsg" class="status" role="status"></p></form></div>
 
-<div id="t-survey" hidden><p><b id="scount"></b> responses · <a href="/api/admin/survey.csv">Download CSV</a></p>
-  <div class="scroll"><table><thead><tr><th>Date</th><th>Education</th><th>Computer</th><th>Wants to learn</th><th>Online course</th><th>Links</th><th>OTP</th><th>Challenge</th><th>Recommend</th></tr></thead><tbody id="sbody"></tbody></table></div></div>
+    <div class="list-head"><h2>All courses</h2><label class="field search"><span class="sr-only">Search courses</span><input id="cq" type="search" placeholder="Search title, slug or category" autocomplete="off"></label></div>
+    <div class="scroll"><table><thead><tr><th scope="col">#</th><th scope="col">Title</th><th scope="col">Category</th><th scope="col">Status</th><th scope="col">Lessons</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody id="cbody"></tbody></table></div>
+
+    <div class="box" id="lbox" hidden><h2 id="ltitle"></h2><div class="scroll"><table><tbody id="lbody"></tbody></table></div>
+      <form id="lf2" class="form flat" novalidate><div class="two"><label>Lesson title<input name="title" placeholder="Lesson title" maxlength="200" required></label><label>YouTube video link<input name="video_url" placeholder="https://youtu.be/… or watch?v=…" required></label></div>
+      <label>Order (1, 2, 3…)<input name="position" type="number"></label>
+      <div class="actions"><button class="btn" type="submit">Add lesson</button></div><p id="lmsg" class="status" role="status"></p></form>
+      <p class="muted">Add single videos only. The video owner must allow embedding.</p></div>
+  </section>
+
+  <section id="t-messages" role="tabpanel" aria-labelledby="tab-messages" hidden>
+    <div class="list-head"><h2>Messages</h2><label class="field search"><span class="sr-only">Search messages</span><input id="mq" type="search" placeholder="Search name, email or message" autocomplete="off"></label></div>
+    <div class="scroll"><table><thead><tr><th scope="col">Date</th><th scope="col">From</th><th scope="col">Message</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody id="mbody"></tbody></table></div>
+  </section>
+
+  <section id="t-survey" role="tabpanel" aria-labelledby="tab-survey" hidden>
+    <div class="list-head"><h2>Survey responses</h2><a class="btn alt sm" href="/api/admin/survey.csv">Download CSV</a></div>
+    <div class="scroll"><table><thead><tr><th scope="col">Date</th><th scope="col">Education</th><th scope="col">Computer</th><th scope="col">Wants to learn</th><th scope="col">Online course</th><th scope="col">Links</th><th scope="col">OTP</th><th scope="col">Challenge</th><th scope="col">Recommend</th></tr></thead><tbody id="sbody"></tbody></table></div>
+  </section>
 </div></div>
+
+<div id="toasts" class="toasts" aria-live="polite" aria-atomic="false"></div>
+<dialog id="confirm" aria-labelledby="ctitle"><h2 id="ctitle">Are you sure?</h2><p id="ctext"></p>
+  <div class="actions"><button class="btn danger" type="button" id="cok">Delete</button><button class="btn ghost" type="button" id="cno">Cancel</button></div></dialog>
 <script src="/admin/admin.js"></script></body></html>

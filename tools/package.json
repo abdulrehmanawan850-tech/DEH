@@ -1,0 +1,1 @@
+{ "name": "deh-tools", "private": true, "description": "Dev-only tools: asset generation, screenshots. Not deployed.", "dependencies": { "sharp": "^0.33.5", "puppeteer-core": "^23.0.0", "@fontsource-variable/inter": "^5.1.0", "@fontsource-variable/noto-naskh-arabic": "^5.1.0" } }

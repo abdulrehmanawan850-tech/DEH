@@ -1,32 +1,8 @@
 // Creates tables and seeds the 24 courses (only if the courses table is empty).
+// Safe to re-run. To add verified direct links to existing rows, see scripts/apply-verified-links.js.
 const fs = require('fs'), path = require('path'), pool = require('./pool');
 const yt = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
-const C = [
- ['python','Python Programming','Programming','Beginner','Write your first programs and learn core Python concepts.'],
- ['data-science','Data Science','Data & AI','Beginner','Learn to analyze data, find patterns and make predictions.'],
- ['machine-learning','Machine Learning','Data & AI','Intermediate','Understand how models learn and build simple ones.'],
- ['artificial-intelligence','Artificial Intelligence','Data & AI','Beginner','Understand AI concepts, uses and limits.'],
- ['web-development','Web Development','Web & Apps','Beginner','Build web pages with HTML, CSS and JavaScript.'],
- ['full-stack','Full Stack Development','Web & Apps','Intermediate','Connect a front end to a back end and a database.'],
- ['java','Java Programming','Programming','Beginner','Learn Java step by step, from syntax to objects.'],
- ['cpp','C++ Programming','Programming','Beginner','Write, compile and run C++ programs.'],
- ['csharp','C# Programming','Programming','Beginner','Build applications with C# and .NET.'],
- ['aspnet-core','ASP.NET Core','Web & Apps','Intermediate','Build web apps and APIs with ASP.NET Core.'],
- ['android','Android Development','Web & Apps','Intermediate','Build mobile apps for Android.'],
- ['game-development','Game Development','Design & Creative','Beginner','Create simple games from scratch.'],
- ['ui-ux','UI/UX Design','Design & Creative','Beginner','Design interfaces people find easy to use.'],
- ['graphic-design','Graphic Design','Design & Creative','Beginner','Create posters, logos and social media visuals.'],
- ['video-editing','Video Editing','Design & Creative','Beginner','Cut, enhance and export videos.'],
- ['digital-marketing','Digital Marketing','Business & Career','Beginner','Promote a brand or business online.'],
- ['seo','SEO','Business & Career','Beginner','Help web pages rank higher in search results.'],
- ['cyber-security','Cyber Security','Security','Beginner','Protect accounts, devices and data online.'],
- ['cloud-computing','Cloud Computing','Infrastructure','Beginner','Learn to deploy and scale apps in the cloud.'],
- ['blockchain','Blockchain Technology','Infrastructure','Beginner','Understand how blockchains work and where they are used.'],
- ['digital-business','Digital Business','Business & Career','Beginner','Start and grow a business online.'],
- ['data-analysis','Data Analysis','Data & AI','Beginner','Clean, analyze and present data.'],
- ['project-management','Project Management','Business & Career','Beginner','Plan, organize and deliver projects.'],
- ['freelancing','Freelancing','Business & Career','Beginner','Find clients and work remotely.']
-];
+const C = require('./courses-seed');
 (async () => {
   await pool.query(fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8'));
   const { rows } = await pool.query('SELECT COUNT(*)::int n FROM courses');

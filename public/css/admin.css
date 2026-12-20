@@ -1,0 +1,40 @@
+/* Admin panel: reuses the tokens from style.css so it matches the public site (including dark mode). */
+body.admin{background:var(--bg-soft)}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px}
+.login-card{width:100%;max-width:400px;padding:36px 32px;border-radius:var(--r-lg);background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);text-align:center;display:grid;gap:8px;justify-items:center}
+.login-card img{border-radius:14px}.login-card h1{font-size:1.6rem;margin-top:8px}.login-card .form{width:100%;text-align:start;margin:12px 0 4px}
+.top{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.form.flat{padding:0;border:0;box-shadow:none;background:none}
+.btn.sm{min-height:40px;padding:8px 16px;font-size:.85rem;border-radius:10px}
+.btn.danger{background:#b91c1c;box-shadow:none}.btn.danger:hover{background:#991b1b}
+.tabs{display:flex;gap:6px;margin:24px 0 20px;padding:5px;background:var(--surface);border:1px solid var(--line);border-radius:14px;width:fit-content;max-width:100%;overflow-x:auto}
+.tabs button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:none;color:var(--muted);font:650 .92rem var(--font);cursor:pointer;white-space:nowrap}
+.tabs button:hover{background:var(--surface-2);color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--primary);color:var(--on-primary)}
+.count-pill{display:inline-grid;place-items:center;min-width:24px;height:22px;padding:0 7px;border-radius:99px;background:var(--surface-2);color:var(--ink);font-size:.75rem;font-weight:700}
+.tabs button[aria-selected=true] .count-pill{background:rgba(255,255,255,.22);color:#fff}
+.count-pill.alert{background:#b91c1c;color:#fff}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;margin:0 0 24px}
+.box h2,.list-head h2{font-size:1.2rem;margin-bottom:14px;letter-spacing:-.015em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.form.flat label small{font-weight:500}
+.checks{border:0;margin:0;padding:0;display:grid;gap:8px;align-content:start}.checks legend{font-weight:600;font-size:.9rem;padding:0;margin-bottom:6px}
+.form label.check{display:flex;gap:10px;align-items:flex-start;font-weight:500}.check input{width:20px;height:20px;min-height:0;flex:none;margin-top:2px;accent-color:var(--primary)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.list-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 14px}.list-head h2{margin:0}.list-head .search{min-width:min(100%,320px)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);margin-bottom:24px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--surface-2);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:var(--bg-soft)}
+td .slug{display:block;color:var(--muted);font-size:.8rem}td .acts{display:flex;flex-wrap:wrap;gap:6px}
+.unread td:first-child,.unread td:nth-child(2){font-weight:700}
+.empty-row{text-align:center;color:var(--muted);padding:32px 14px}
+.st{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.74rem;font-weight:700;margin:0 4px 4px 0}
+.st.ok{background:var(--ok-bg);color:var(--ok-ink)}.st.warn{background:var(--warn-bg);color:var(--warn-ink)}.st.off{background:var(--surface-2);color:var(--muted)}
+.msg-text{white-space:pre-wrap;word-break:break-word;max-width:60ch}
+.toasts{position:fixed;inset-block-end:18px;inset-inline-end:18px;z-index:300;display:grid;gap:10px;width:min(380px,calc(100vw - 36px))}
+.toast{padding:13px 16px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;font-size:.92rem;box-shadow:var(--shadow-lg);border-inline-start:5px solid #10b981}
+.toast.err{border-inline-start-color:#ef4444}
+#confirm{width:min(420px,92vw)}#confirm h2{font-size:1.2rem;margin-bottom:8px}#confirm p{color:var(--muted);margin-bottom:18px}
+@media (max-width:700px){.two{grid-template-columns:1fr}.box{padding:18px}.tools .btn.ghost{display:none}}
+[hidden]{display:none!important}

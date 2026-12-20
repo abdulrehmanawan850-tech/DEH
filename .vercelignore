@@ -1,0 +1,6 @@
+tools
+tests
+scripts
+node_modules
+*.zip
+.env

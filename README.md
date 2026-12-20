@@ -23,7 +23,24 @@ Admin > Courses > **Lessons**: add YouTube video links in order. Courses with le
 - Every course link is a YouTube **search** (marked "Find courses"). In Admin > Courses, paste the exact course/playlist URL, then tick "Link verified".
 - Fill in the provider/educator for each course.
 - Use a long ADMIN_PASSWORD. Login is limited to 8 tries per 15 minutes per IP.
-- Thumbnails are generated artwork (not provider logos). Don't imply endorsement or certificates.
+- Thumbnails are free Pexels photographs (not AI art, not provider logos). Credits are listed on `/how-we-choose#credits`; keep them. Don't imply endorsement or certificates.
+
+## Tests
+`npm test` runs 29 tests: the real API with an in-memory fake database, the real front-end in jsdom, plus security, SEO, no-inline-style, CSP-sync, theme and set-domain checks. They do not touch Neon.
+
+## Set your real domain (required before launch)
+Canonical, og:image, sitemap and robots use the placeholder `https://YOUR-DOMAIN.com`. Replace it everywhere with one command:
+`npm run set-domain -- https://your-domain.com`
+(files affected: `public/index.html`, `privacy.html`, `terms.html`, `404.html`, `how-we-choose.html` if present, `sitemap.xml`, `robots.txt`). In `privacy.html` and `terms.html` also replace `[Add your team or organisation name]`, and have the legal text reviewed (it is not legal advice).
+
+## Verified links
+`npm run apply-links` (needs DATABASE_URL) sets the 12 checked free resources on courses that still use a YouTube search link. Other courses stay "Not verified yet" until you add a real link in Admin.
+
+## Preview without a database
+`npm run preview` starts the site on port 3111 with an in-memory demo database (admin / demo-pass-123). Demo only.
+
+## Rebuilding images (optional)
+`cd tools && npm install && node build-assets.js` (logo, icons) and `node build-photos.js` (course photos from `tools/photo-credits.js`). Rate limiting is in memory per serverless instance, so on Vercel it is only a soft limit; use a long admin password.
 
 ## Structure
-`server.js` API + auth · `db/` schema, seed, pool · `public/` site · `public/admin/` admin panel · `public/assets/courses/` 24 thumbnails
+`server.js` API + auth · `db/` schema, seed, pool · `public/` site · `public/admin/` admin panel · `public/assets/courses/` 24 photo thumbnails
